@@ -1,3 +1,16 @@
-import { makeHello } from "shared/module";
+import { Players } from "@rbxts/services";
+import { initPlayer } from "server/services/ScoreService";
+import { startGameLoop } from "server/services/RoundService";
 
-print(makeHello("main.server.ts"));
+// プレイヤー参加時にleaderstatsを初期化
+Players.PlayerAdded.Connect((player) => {
+	initPlayer(player);
+});
+
+// 既に参加済みのプレイヤーにも適用（Studio テスト用）
+for (const player of Players.GetPlayers()) {
+	initPlayer(player);
+}
+
+// ゲームループ開始
+startGameLoop();
